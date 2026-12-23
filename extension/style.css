@@ -134,8 +134,10 @@ small{display:block;font-size:12px;color:var(--dim);overflow-wrap:anywhere;margi
 .extras:has(button:not([hidden])){margin-top:8px}
 #feedback{font-size:13px;overflow-wrap:anywhere;margin-top:12px;color:var(--blue)}
 #feedback.error,.danger{color:var(--red)}
-#credit{font-size:11px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-#credit strong{font-size:12px;font-weight:600;color:var(--sub)}
+#credit{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+#credit strong{font-weight:600;color:var(--sub)}
+#credit a{color:var(--dim);text-decoration:none}
+#credit a:hover,#credit a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #summary b{display:block;margin:16px 0 4px;color:var(--ink)}
 #revChoices{gap:6px;flex-wrap:wrap;margin-top:10px}
 #revChoices button{height:30px;padding:0 10px;font-size:12px}
