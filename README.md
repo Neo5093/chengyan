@@ -13,10 +13,11 @@
 同一个岗位，面试官各问各的？看看如何用澄言把面试问题、追问和评价依据写进提示词，再收藏成可复用的模板。
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/Neo5093/chengyan@80b5484/media/chengyan-hr-interview.mp4">
+  <a href="https://cdn.jsdelivr.net/gh/Neo5093/chengyan@2ded057/media/chengyan-hr-web.mp4">
     <img src="media/chengyan-hr-cover.png" width="300" alt="播放澄言 HR 面试篇，时长 20 秒"><br>
     ▶ 点击播放 HR 面试篇（20 秒）
-  </a>
+  </a><br>
+  <a href="https://raw.githubusercontent.com/Neo5093/chengyan/main/media/chengyan-hr-interview.mp4">下载 1080p 原片（14 MB）</a>
 </p>
 
 ## 澄言能帮你做什么
