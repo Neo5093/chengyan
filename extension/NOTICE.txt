@@ -1,0 +1,13 @@
+澄言 · 提示词增强 1.0.1
+产品作者　该影
+
+提示词策略改编自姚金刚（yaojingang）的 yao-meta-prompt v2.0。
+原作 https://github.com/yaojingang/yao-meta-prompt/blob/a0b1390604d5dc69922aee9be317c08a1801dc57/yao-meta-prompt.md
+许可 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+本扩展将原作的生成、改写和诊断策略重写为对话模型的结构化协议，并增加本地示例、变量校验、独立说明及界面交互。原作者未参与或背书本扩展。
+
+Icons from Lucide, https://lucide.dev/ (see LUCIDE-LICENSE.txt).
+Layout utilities from Tailwind CSS 4.3.2, https://tailwindcss.com/ (see TAILWIND-LICENSE.txt).
+应用图标、背景和演示文本为本项目制作。
+
+本机附件文本提取使用 PDF.js 5.6.205（Apache-2.0，见 vendor/pdfjs/LICENSE）和 JSZip 3.10.1（按 MIT 使用，见 vendor/jszip/LICENSE.markdown）。

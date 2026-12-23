@@ -1,0 +1,19 @@
+/*! tailwindcss v4.3.2 | MIT License | https://tailwindcss.com */
+.relative {
+  position: relative;
+}
+.flex {
+  display: flex;
+}
+.grow {
+  flex-grow: 1;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}

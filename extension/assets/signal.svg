@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 140" fill="none">
+ <defs>
+  <linearGradient id="sea" x1="0" x2=".98" y1="0" y2=".18">
+   <stop stop-color="#22D3F3" stop-opacity="0"/><stop offset=".22" stop-color="#22BDF8"/><stop offset=".49" stop-color="#0072EF"/><stop offset=".77" stop-color="#0452DB"/><stop offset="1" stop-color="#4AC5FF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="tide" x1="0" x2="1" y1=".75" y2=".38">
+   <stop stop-color="#0090EC" stop-opacity="0"/><stop offset=".32" stop-color="#1B90F4"/><stop offset=".63" stop-color="#00B5D7"/><stop offset=".82" stop-color="#1DE4C1"/><stop offset="1" stop-color="#6BFFEE" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="shine" x1=".33" x2=".6" y1="0" y2="1">
+   <stop stop-color="white"/><stop offset=".34" stop-color="#8BFFF2"/><stop offset=".85" stop-color="#F7FEFF"/><stop offset="1" stop-color="#AAE8FF"/>
+  </linearGradient>
+  <linearGradient id="line">
+   <stop stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="core" x1=".41" y1="0" x2=".62" y2="1">
+   <stop stop-color="#7EFFF1"/><stop offset=".38" stop-color="#00CBDF"/><stop offset=".75" stop-color="#0081FF"/><stop offset="1" stop-color="#2258D4"/>
+  </linearGradient>
+ </defs>
+ <path d="M0 73C49 74 58 15 94 45S157 140 199 92S231 51 264 62C222 55 218 92 184 94S127 50 91 54S46 83 0 73Z" fill="url(#tide)" opacity=".77"/>
+ <path d="M1 71C60 73 57 128 113 89S159 8 197 48S227 79 264 71C210 109 202 47 169 62S114 122 82 107S45 76 1 71Z" fill="url(#sea)" opacity=".85"/>
+ <path d="M0 70C54 72 79 111 118 81S164 28 201 57 231 78 264 73" stroke="url(#line)" stroke-width="2"/>
+ <path d="M0 74C55 76 68 26 102 58S156 130 202 85 230 52 264 62" stroke="url(#line)" stroke-width="1.5"/>
+ <g fill="url(#core)" stroke="url(#shine)" stroke-width="2">
+  <rect x="102" y="50" width="16" height="41" rx="8"/>
+  <rect x="126" y="21" width="16" height="98" rx="8"/>
+  <rect x="150" y="37" width="16" height="67" rx="8"/>
+ </g>
+ <path d="M106 60V58Q106 54 110 54M130 41V29Q130 25 134 25M154 48V45Q154 41 158 41" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>

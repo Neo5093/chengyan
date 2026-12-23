@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.log
+node_modules/
+tmp/
+Local Extension Settings/
+DevToolsActivePort
+*.zip
+.DS_Store
+Thumbs.db

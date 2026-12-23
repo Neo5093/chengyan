@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "澄言 · 提示词增强",
+  "description": "轻量提示词工具。支持文字、语音和附件增强，本机收藏、分类搜索和模板复用。",
+  "version": "1.0.1",
+  "author": "该影",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "打开澄言",
+    "default_icon": {
+      "16": "assets/16.png",
+      "20": "assets/20.png",
+      "24": "assets/24.png",
+      "32": "assets/32.png",
+      "48": "assets/48.png",
+      "64": "assets/64.png"
+    }
+  },
+  "icons": {
+    "16": "assets/16.png",
+    "20": "assets/20.png",
+    "24": "assets/24.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "64": "assets/64.png",
+    "128": "assets/128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' blob:; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; connect-src https: http://localhost:* http://127.0.0.1:*"
+  }
+}

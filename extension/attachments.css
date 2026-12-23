@@ -1,0 +1,31 @@
+.input-tools{gap:9px;min-width:0}
+#attach{margin:0;color:var(--blue);font-weight:550;gap:4px;padding-inline:6px;height:34px}
+#attach:hover{background:var(--hover)}
+#attach svg{width:16px;height:16px}
+#attachDialog{width:min(530px,calc(100% - 24px))}
+#attachDialog[open]{display:flex;flex-direction:column}
+#attachDialog>*{flex:none}
+#attachDrop{padding:11px 12px;background:var(--base);border:1px dashed var(--line);border-radius:16px}
+#attachChoose{height:35px;padding:0 14px;font-size:13px}
+#attachStatus{font-size:13px;margin-top:7px}
+#attachStatus.danger{color:var(--red)}
+#attachStatus:empty{display:none}
+#attachList{display:grid;gap:8px;margin:9px 0;flex:0 1 auto;min-height:0;max-height:min(50vh,440px);overflow:auto;padding:3px}
+#attachList:empty{display:none}
+.attach-card{border:1px solid var(--line);border-radius:13px;padding:8px 10px;background:var(--glass);min-width:0}
+.attach-head{gap:9px}
+.attach-head b{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.attach-head button{flex:none;margin:0;color:var(--red)}
+.attach-card select{display:block;margin:4px 0;max-width:100%;font:inherit;color:var(--ink);background:var(--base);border:1px solid var(--line);border-radius:10px;padding:5px 7px}
+.attach-preview{display:block;margin:4px 0;max-height:135px;max-width:100%;border-radius:9px}
+#attachClear{margin:0}
+#attachDone{margin-left:auto}
+@media(max-width:759px){
+ .original .input-tools{grid-column:1;grid-row:3;justify-self:start;align-self:center}
+ .input-tools{gap:6px}
+}
+@media(max-width:389px){
+ .input-tools{gap:3px}
+ #attach{padding-inline:3px;font-size:12px}
+ #attach svg{width:13px;height:13px}
+}

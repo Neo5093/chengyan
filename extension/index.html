@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="该影">
+<title>澄言 · 提示词增强</title>
+<link rel="icon" href="assets/48.png">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="voice.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="changelog.css">
+<link rel="stylesheet" href="attachments.css">
+<script src="mode.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="revision.js"></script>
+<script defer src="clarify.js"></script>
+<script defer src="connection.js"></script>
+<script defer src="attachments.js"></script>
+<script defer src="app.js"></script>
+<script defer src="library.js"></script>
+<script defer src="changelog.js"></script>
+<script defer src="speech.js"></script>
+<script defer src="voice.js"></script>
+</head>
+<body>
+<div class="stage">
+<header class="flex items-center justify-between">
+  <div class="brand flex items-center"><img src="assets/128.png" width="40" height="40" alt=""><h1>澄言</h1><span>提示词增强</span></div>
+  <div class="flex items-center tools">
+    <button id="libraryButton" class="library-entry" title="打开本机收藏夹"><i data-i="notebook"></i>收藏夹</button>
+    <button id="expand" aria-label="在新标签页中展开" title="在新标签页中展开" class="icon"><i data-i="expand"></i></button>
+    <button id="theme" aria-label="切换深浅外观" title="切换深浅外观" class="icon"><i data-i="moon"></i></button>
+    <button id="settings" class="settings" title="模型设置" aria-label="模型设置"><i data-i="settings"></i><span>模型设置</span></button>
+  </div>
+</header>
+<div class="welcome"><label for="source">想让 AI 做什么？</label><span class="signal" aria-hidden="true"></span></div>
+<nav class="tabs" aria-label="查看方式">
+  <button data-view="input">原文</button><button data-view="output">增强结果</button><button data-view="compare">对比原文</button>
+</nav>
+<main data-view="input" id="panel">
+  <section class="pane original flex flex-col" aria-label="输入原文">
+    <div class="panehead flex items-center justify-between">
+      <h2><i data-i="pen"></i><label for="source">原文</label></h2>
+      <div class="relative">
+        <button id="examples" aria-expanded="false" aria-controls="list" class="flat"><i data-i="notebook"></i>试试示例<i data-i="down"></i></button>
+        <div id="list" class="menu" hidden></div>
+      </div>
+    </div>
+    <textarea class="grow" id="source" spellcheck="false" autocomplete="off" aria-label="原文" aria-describedby="count" placeholder="写下想法，或粘贴已有的提示词…"></textarea>
+    <div class="info flex items-center justify-between">
+      <div class="input-tools flex items-center">
+        <button id="speak" title="语音输入与识别设置"><i data-i="audio"></i>语音输入</button>
+        <button id="attach" class="flat" aria-haspopup="dialog" aria-label="添加附件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5 12 20.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg><span id="attachLabel">附件</span></button>
+      </div>
+      <div class="meter flex items-center"><span id="count"></span><button id="clear" title="清空原文" aria-label="清空原文" class="icon"><i data-i="trash"></i></button></div>
+    </div>
+    <div class="actions flex items-center justify-between">
+      <button role="switch" aria-checked="false" id="auto"><span class="toggle"></span>自动增强</button>
+      <button class="primary" id="generate" title="Ctrl / ⌘ + Enter"><i data-i="spark"></i>增强提示词</button>
+    </div>
+  </section>
+  <section class="pane result flex flex-col" aria-label="查看增强结果">
+    <div class="panehead flex items-center justify-between">
+      <h2><i data-i="spark"></i>增强结果</h2>
+      <div id="versions" class="flex items-center" hidden>
+        <button id="prev" class="icon" aria-label="上一版"><i data-i="left"></i></button>
+        <span id="version"></span>
+        <button id="next" class="icon" aria-label="下一版"><i data-i="right"></i></button>
+      </div>
+      <span id="kind" hidden></span>
+    </div>
+    <div class="grow relative" id="window">
+      <div id="out" tabindex="0" aria-label="提示词正文"></div>
+      <div id="blank" class="center">
+        <span class="signal" aria-hidden="true"></span>
+        <b>等待你的想法</b><span>写下需求，或选择一个示例开始</span>
+      </div>
+      <div id="busy" class="center" hidden>
+        <div class="busy-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+        <b id="busyLabel" role="status">正在增强…</b><button id="cancel" class="flat">停止生成</button>
+      </div>
+      <div id="notice" hidden><div role="alert"><b id="noticeTitle"></b><div id="noticeText"></div></div><button id="clarifyOpen" class="secondary" hidden>补充需求</button><button id="back" class="flat">返回修改</button></div>
+    </div>
+    <div class="info flex items-center justify-between">
+      <button id="notes" class="flat" hidden><i data-i="info"></i>查看改动<i data-i="right"></i></button>
+      <div class="flex items-center result-meta"><span id="length"></span><button id="favorite" class="flat" title="收藏当前提示词" aria-label="收藏当前提示词" hidden><i data-i="notebook"></i>收藏</button></div>
+    </div>
+    <div class="actions flex items-center justify-between">
+      <button id="redo" class="icon" aria-label="重新生成" title="从原文重新生成"><i data-i="redo"></i></button>
+      <button id="refine" class="secondary" disabled><i data-i="edit"></i>继续修改</button>
+      <button id="copy" class="primary" aria-label="复制提示词">
+        <span class="copy-face" aria-hidden="true"><i data-i="copy"></i>复制提示词</span>
+        <span class="copy-face" aria-hidden="true"><i data-i="check"></i>已复制</span>
+      </button>
+    </div>
+  </section>
+</main>
+<footer class="flex items-center justify-between">
+  <button class="flat" id="model"><i data-i="cpu"></i><span id="modelName"></span><i data-i="down"></i></button>
+  <span class="flex items-center" id="privacy"><i data-i="shield"></i><span id="hint"></span></span>
+  <button id="versionHistory" class="flat" aria-haspopup="dialog" aria-label="查看版本更新记录" title="查看版本更新记录">v1.0.1</button>
+</footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="changelog" aria-labelledby="changelogTitle">
+  <div class="flex items-center justify-between sheethead">
+    <h2 id="changelogTitle">版本更新</h2>
+    <button id="changelogClose" aria-label="关闭版本更新" class="icon"><i data-i="x"></i></button>
+  </div>
+  <div id="releaseList"></div>
+</dialog>
+<dialog id="attachDialog" aria-labelledby="attachTitle">
+  <div class="flex items-center justify-between sheethead">
+    <h2 id="attachTitle">本次附件</h2>
+    <button id="attachClose" class="icon" aria-label="关闭附件"><i data-i="x"></i></button>
+  </div>
+  <div id="attachDrop">
+    <button id="attachChoose" class="secondary">选择文件</button>
+    <small>也可粘贴截图或拖入文件。支持 PNG、JPG、PDF、DOCX、TXT、Markdown。</small>
+    <input id="attachPicker" type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.docx,.txt,.md" hidden>
+  </div>
+  <p id="attachStatus" role="status"></p>
+  <div id="attachList"></div>
+  <small>最多 3 个附件。图片每张 5 MB，PDF 或 Word 每份 10 MB，TXT 或 Markdown 每份 2 MB。附件只在本页暂存，增强前会显示发送内容。</small>
+  <div class="controls flex justify-between">
+    <button id="attachClear" class="flat" hidden>清空本次附件</button>
+    <button id="attachDone" class="primary">返回输入</button>
+  </div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="flex items-center justify-between sheethead"><h2 id="sheetTitle">模型设置</h2><button class="icon" id="close" aria-label="关闭"><i data-i="x"></i></button></div>
+  <section id="changes" hidden>
+    <div class="change-toolbar flex items-center justify-between">
+      <label for="compareBase">对比对象</label>
+      <select id="compareBase"><option value="source">原文</option><option value="prior">修改前的版本</option></select>
+    </div>
+    <p id="changeNote"></p>
+    <div id="changeList" tabindex="0" aria-label="文字差异"></div>
+    <div id="changeChecks" hidden></div>
+  </section>
+  <form id="clarificationForm" hidden>
+    <p id="clarifyNote"></p>
+    <div id="clarifyQuestions"></div>
+    <small id="clarifyRoute"></small>
+    <div class="controls flex justify-between">
+      <button type="button" id="clarifyBack" class="secondary">稍后补充</button>
+      <button id="clarifySubmit" class="primary"><i data-i="spark"></i>生成结构化提示词</button>
+    </div>
+  </form>
+  <form id="revisionForm" hidden>
+    <p id="revBase"></p>
+    <div id="revChoices" class="flex"></div>
+    <label for="revText">修改要求</label>
+    <textarea id="revText" maxlength="1200" rows="4" spellcheck="false" placeholder="例如：保留表格，只把结论缩成两句" required></textarea>
+    <small id="revRoute"></small>
+    <div class="controls flex justify-between">
+      <button type="button" class="secondary" id="revSpeak"><i data-i="audio"></i>语音修改</button>
+      <button class="primary" id="revSubmit"><i data-i="spark"></i>生成新版本</button>
+    </div>
+  </form>
+  <form id="config" autocomplete="off" novalidate hidden>
+    <button type="button" id="speechSettings" class="flat"><i data-i="mic"></i>语音识别设置<i data-i="right"></i></button>
+    <p id="configIntro"></p>
+    <label>接口地址<input type="text" inputmode="url" id="address" placeholder="https://api.example.com/v1" spellcheck="false"></label>
+    <small id="target"></small>
+    <label>模型名称<input id="modelId" placeholder="填写服务商提供的模型 ID" spellcheck="false" maxlength="160"></label>
+    <label>API Key<input id="token" type="password" autocomplete="new-password" placeholder="仅在本机加密保存" spellcheck="false" maxlength="2048"></label>
+    <label id="passLabel">本机口令<input id="pass" type="password" autocomplete="new-password" placeholder="至少 10 个字符，重启浏览器后用于解锁" maxlength="256"></label>
+    <small id="security"></small>
+    <div class="controls flex items-center justify-between"><button id="probe" type="button" class="secondary">测试连接</button><button id="save" class="primary">加密保存</button></div>
+    <div class="flex justify-between extras">
+      <button id="lock" type="button" class="flat" hidden>立即锁定</button>
+      <button id="forget" type="button" class="flat danger" hidden>移除配置</button>
+    </div>
+  </form>
+  <form id="unlock" hidden>
+    <p id="unlockIntro"></p>
+    <label>本机口令<input id="phrase" type="password" placeholder="输入保存密钥时设置的口令" autocomplete="off" maxlength="256" required></label>
+    <div class="controls flex justify-between"><button id="replace" class="flat" type="button">忘记口令，重新配置</button><button class="primary">解锁</button></div>
+  </form>
+  <div id="question" hidden><p id="questionText"></p><div class="controls flex justify-between"><button class="secondary" id="no">取消</button><button class="primary" id="yes">确认</button></div></div>
+  <div id="feedback" role="status" hidden></div>
+  <small id="credit" hidden><strong>澄言 · 该影作品</strong><br>增强策略改编自姚金刚的 yao-meta-prompt v2.0 · CC BY 4.0</small>
+</dialog>
+<dialog id="library" aria-labelledby="libraryTitle">
+  <div class="flex items-center justify-between sheethead">
+    <h2 id="libraryTitle">收藏夹</h2><button id="libraryClose" class="icon" aria-label="关闭收藏"><i data-i="x"></i></button>
+  </div>
+  <section id="libraryBrowse">
+    <div class="library-filters">
+      <input type="search" id="librarySearch" aria-label="搜索收藏" placeholder="搜索标题、分类或内容">
+      <select id="libraryCategory" aria-label="筛选分类"><option value="">所有分类</option></select>
+    </div>
+    <div id="libraryList"></div>
+    <p id="libraryEmpty">还没有收藏。可以保存增强结果，也可以新建模板。</p>
+    <div class="controls library-footer">
+      <button class="secondary" id="libraryImport">导入 JSON</button>
+      <button class="secondary" id="libraryExport">导出收藏</button>
+      <button class="primary" id="libraryNew"><i data-i="edit"></i>新建</button>
+      <input id="libraryFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+  <form id="libraryEditor" hidden>
+    <div class="library-filters">
+      <label>标题<input id="libraryName" maxlength="80" required></label>
+      <label>分类<input id="categoryName" list="categoryNames" maxlength="32" placeholder="未分类"></label>
+      <datalist id="categoryNames"></datalist>
+    </div>
+    <label for="libraryPrompt">提示词正文</label>
+    <textarea id="libraryPrompt" class="library-text" rows="6" maxlength="30000" required></textarea>
+    <div class="library-tools flex items-center">
+      <button type="button" id="extractVars" class="secondary"><i data-i="spark"></i>提取变量</button>
+      <button type="button" id="modelVars" class="flat" hidden>用模型识别</button>
+      <button type="button" id="cancelExtract" class="flat" hidden>停止识别</button>
+    </div>
+    <small id="variablesHint"></small>
+    <small id="variablesRoute" hidden></small>
+    <section id="extraction" hidden><div id="suggestions"></div><button type="button" id="applyVars" class="secondary">替换选中内容</button></section>
+    <div class="controls flex justify-between">
+      <button type="button" class="flat" data-library-back>返回</button>
+      <button class="primary" id="librarySave">保存收藏</button>
+    </div>
+  </form>
+  <form id="libraryFill" hidden>
+    <div id="fillFields"></div>
+    <small id="fillHint"></small>
+    <label for="fillResult">预览</label>
+    <textarea id="fillResult" class="library-text" rows="6" readonly></textarea>
+    <div class="controls library-footer">
+      <button type="button" class="flat" data-library-back>返回</button>
+      <button type="button" class="secondary" id="fillUse">填入输入框</button>
+      <button class="primary" id="fillCopy">复制结果</button>
+    </div>
+  </form>
+  <section id="libraryConfirm" hidden>
+    <p id="libraryConfirmText"></p>
+    <div class="controls flex justify-between">
+      <button class="secondary" data-library-back>取消</button>
+      <button class="primary" id="libraryConfirmAction">确认</button>
+    </div>
+  </section>
+  <small id="libraryStatus" role="status"></small>
+</dialog>
+<dialog id="voice" aria-labelledby="voiceTitle">
+  <div class="flex items-center justify-between sheethead">
+    <h2 id="voiceTitle"><i data-i="audio"></i>语音输入</h2>
+    <button class="icon" id="vClose" aria-label="关闭语音输入"><i data-i="x"></i></button>
+  </div>
+  <div id="vModes" class="flex" aria-label="语音识别方式">
+    <button id="vNative">浏览器识别</button><button id="vCloud">自定义 ASR</button>
+  </div>
+  <section id="vReady">
+    <div class="flex items-center justify-between vrow">
+      <label for="vLang">说话语言</label>
+      <select id="vLang"><option value="zh-CN">普通话</option><option value="en-US">英语</option><option value="zh-HK">粤语</option><option value="ja-JP">日语</option></select>
+    </div>
+    <div id="vProvider" class="flex items-center justify-between vrow" hidden>
+      <span id="vName"></span><button id="vSetup" class="flat">配置接口</button>
+    </div>
+    <div id="vStartPane">
+      <button id="vRecord" aria-label="开始录音"><i data-i="mic"></i></button>
+      <b id="vState">点击开始录音</b>
+      <small id="vPrivacy"></small>
+    </div>
+    <div id="vFiles" class="flex justify-between" hidden>
+      <button id="vFile" class="secondary">导入音频</button><button id="vSample" class="secondary">试转写示例</button>
+      <input id="vPicker" type="file" accept="audio/*,.mp3,.m4a,.webm,.wav,.ogg,.flac" hidden>
+    </div>
+    <label id="vAutoRow"><input type="checkbox" id="vAuto">转写完成后直接增强，仅限本次</label>
+    <small id="vChat"></small>
+  </section>
+  <form id="vSettings" autocomplete="off" hidden novalidate>
+    <label>接口协议<select id="vProtocol"><option value="transcribe">OpenAI 兼容 · Audio Transcriptions</option><option value="qwen">千问 ASR · Chat Completions</option><option value="custom">自定义完整路径 · Transcriptions</option></select></label>
+    <label>语音接口地址<input id="vAddress" spellcheck="false" placeholder="https://api.example.com/v1"></label>
+    <small id="vTarget"></small>
+    <label>识别模型名称<input id="vModel" maxlength="160" spellcheck="false" placeholder="例如 whisper-1"></label>
+    <label>ASR API Key<input id="vToken" type="password" autocomplete="new-password" maxlength="2048" placeholder="与文字模型分开加密保存"></label>
+    <label id="vPhraseLabel">本机口令<input id="vPass" type="password" autocomplete="new-password" maxlength="256" placeholder="至少 10 个字符，浏览器重启后用于解锁"></label>
+    <small>保存不联网。修改配置要重填密钥。仅本机服务允许免密，HTTP 不发送密钥。</small>
+    <div class="controls flex justify-between"><button type="button" id="vBack" class="secondary">返回</button><button id="vSave" class="primary">保存语音配置</button></div>
+    <div class="flex justify-between extras"><button type="button" id="vLock" class="flat">锁定密钥</button><button type="button" id="vRemove" class="flat danger">移除语音配置</button></div>
+  </form>
+  <form id="vUnlock" hidden>
+    <label>解锁语音密钥<input type="password" id="vPhrase" maxlength="256" autocomplete="off" required placeholder="输入 ASR 的本机口令"></label>
+    <div class="controls flex justify-between"><button type="button" class="secondary" id="vReset">重新配置</button><button class="primary">解锁</button></div>
+  </form>
+  <section id="vActive" hidden>
+    <div class="wave" aria-hidden="true"></div>
+    <b id="vStatus" role="status"></b>
+    <output id="vTime">00:00</output>
+    <p id="vPartial"></p>
+    <div class="controls flex justify-between"><button class="secondary" id="vCancel">取消</button><button class="primary" id="vStop"><i data-i="stop"></i>结束录音</button></div>
+  </section>
+  <section id="vReview" hidden>
+    <label for="vText">核对识别文字</label>
+    <textarea id="vText" rows="6" spellcheck="false"></textarea>
+    <small id="vReviewHint"></small>
+    <div class="controls flex justify-between"><button id="vInsert" class="secondary">仅插入</button><button id="vEnhance" class="primary"><i data-i="spark"></i>插入并增强</button></div>
+  </section>
+  <div id="vFeedback" role="alert" hidden></div>
+</dialog>
+</body>
+</html>
