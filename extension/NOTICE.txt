@@ -1,4 +1,4 @@
-澄言 · 提示词增强 1.0.1
+澄言 · 提示词增强 1.0.5
 产品作者　该影
 
 提示词策略改编自姚金刚（yaojingang）的 yao-meta-prompt v2.0。
@@ -9,5 +9,15 @@
 Icons from Lucide, https://lucide.dev/ (see LUCIDE-LICENSE.txt).
 Layout utilities from Tailwind CSS 4.3.2, https://tailwindcss.com/ (see TAILWIND-LICENSE.txt).
 应用图标、背景和演示文本为本项目制作。
+
+内置示例的参考来源
+「整理客户拜访」参考姚金刚的 yao-meta-prompt v2.0 拜访记录案例（CC BY 4.0），现有示例文字为澄言重写。
+https://github.com/yaojingang/yao-meta-prompt/blob/main/yao-meta-prompt.md#示例
+「复盘项目进展」和「拆解项目执行计划」参考 FeatherHunter 的 dsh-prompt 中的过程复盘与执行计划场景。
+https://github.com/FeatherHunter/dsh-prompt/blob/main/src/client/templates.ts
+「起草协作催办邮件」参考 dsh-prompt-rewriter 的意图优先规则，示例场景和文案为澄言编写。
+https://github.com/huaguoxingkong/dsh-prompt-rewriter/blob/main/intent-first-rules.mjs
+「写项目周报」参考 linshenkx 的 Prompt Optimizer 的变量模板用法，示例场景和文案为澄言编写。
+https://github.com/linshenkx/prompt-optimizer#variables
 
 本机附件文本提取使用 PDF.js 5.6.205（Apache-2.0，见 vendor/pdfjs/LICENSE）和 JSZip 3.10.1（按 MIT 使用，见 vendor/jszip/LICENSE.markdown）。

@@ -2,11 +2,14 @@
 
 (() => {
   const key='promptLibrary', limit=150, sizeLimit=2*1024*1024;
-  const dialog=$('library'), panels=['libraryBrowse','libraryEditor','libraryFill','libraryConfirm'];
+  const recentKey='recentPromptTemplates';
+  const dialog=$('library'), panels=['libraryBrowse','libraryQuick','libraryEditor','libraryFill','libraryConfirm'];
   const search=$('librarySearch'), category=$('libraryCategory'), editor=$('libraryPrompt');
+  const quick=$('libraryQuick'), quickSearch=$('quickSearch'), quickList=$('quickList');
   const tokenPattern=/\{\{([^{}\n]{1,60})\}\}/gu;
   const variableName=/^[\p{L}_][\p{L}\p{N}_.-]{0,31}$/u;
   let items=[], editing=null, filling=null, extractedFrom='', controller=null, confirmation=null, writing=false;
+  let recent=[], quickMode=false, quickRequest=0, quickLoading=false, cancelConfirmation=null;
 
   function notify(message,error=false){
     const status=$('libraryStatus');
@@ -14,6 +17,7 @@
     status.classList.toggle('danger',error);
   }
   function screen(id,title){
+    clearTimeout(typing);menu(false);
     for(const name of panels)$(name).hidden=name!==id;
     $('libraryTitle').textContent=title;
     dialog.scrollTop=0;
@@ -22,8 +26,9 @@
   }
   function closeLibrary(){
     controller?.abort();
+    quickRequest++;quickMode=false;
     editor.value='';$('fillFields').replaceChildren();$('fillResult').value='';
-    editing=filling=confirmation=null;
+    editing=filling=confirmation=cancelConfirmation=null;
     dialog.close();
   }
   $('libraryClose').onclick=closeLibrary;
@@ -71,6 +76,15 @@
   function categories(){
     return [...new Set(items.map(item=>item.category))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   }
+  function matching(query,entries){
+    const normalize=text=>text.normalize('NFKC').toLowerCase();
+    const terms=normalize(query).trim().split(/\s+/).filter(Boolean);
+    if(!terms.length)return entries;
+    return entries.filter(item=>{
+      const haystack=normalize([item.title,item.category,item.prompt].join('\n'));
+      return terms.every(term=>haystack.includes(term));
+    });
+  }
   function renderList(){
     const selected=category.value, names=categories(), list=$('libraryList');
     category.replaceChildren(new Option('所有分类',''));
@@ -78,11 +92,8 @@
     if([...category.options].some(option=>option.value===selected))category.value=selected;
     $('categoryNames').replaceChildren(...names.filter(Boolean).map(name=>new Option(name,name)));
     list.replaceChildren();
-    const terms=search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
-    for(const item of items){
+    for(const item of matching(search.value,items)){
       if(category.value&&category.value!=='folder:'+item.category)continue;
-      const haystack=[item.title,item.category,item.prompt].join('\n').normalize('NFKC').toLowerCase();
-      if(!terms.every(term=>haystack.includes(term)))continue;
       const card=document.createElement('article');card.className='library-card';
       const details=document.createElement('div');
       const heading=document.createElement('h3');heading.textContent=item.title;
@@ -100,7 +111,8 @@
     $('libraryExport').disabled=!items.length;
   }
   async function browse(){
-    controller?.abort();editing=filling=confirmation=null;
+    controller?.abort();quickRequest++;quickMode=false;
+    editing=filling=confirmation=cancelConfirmation=null;
     screen('libraryBrowse','收藏夹');
     try{
       items=await stored();
@@ -108,14 +120,95 @@
       renderList();search.focus();
     }catch{notify('未能读取收藏，请重试。',true);}
   }
+  function renderQuick(){
+    if(quickLoading)return;
+    const matches=matching(quickSearch.value,items);
+    const recentItems=recent.map(id=>matches.find(item=>item.id===id)).filter(Boolean);
+    const ordered=[...recentItems,...matches.filter(item=>!recent.includes(item.id))];
+    quickList.replaceChildren();
+    for(const item of ordered){
+      const count=getVariables(item.prompt).length;
+      const row=button('','quick-template',()=>count?openFill(item):useTemplate(item.prompt,item));
+      const details=document.createElement('span'), name=document.createElement('strong'), meta=document.createElement('small');
+      name.textContent=item.title;
+      meta.textContent=(item.category||'未分类')+(count?' · '+count+' 个变量':'');
+      details.append(name,meta);
+      const action=document.createElement('span');action.textContent=count?'填写':'使用';
+      row.append(details,action);
+      quickList.append(row);
+    }
+    $('quickEmpty').hidden=!!ordered.length;
+    $('quickEmpty').textContent=items.length?'没有匹配的收藏模板。':'收藏夹还没有模板。';
+    $('quickBrowse').hidden=!!items.length;
+  }
+  async function openQuick(reset=true){
+    const request=++quickRequest;
+    quickMode=quickLoading=true;
+    if(reset)quickSearch.value='';
+    quickList.replaceChildren();
+    $('quickEmpty').hidden=false;
+    $('quickEmpty').textContent='正在读取收藏…';
+    $('quickBrowse').hidden=true;
+    screen('libraryQuick','收藏模板');
+    quickSearch.focus();
+    try{
+      const [entries, data]=await Promise.all([stored(),storage?.local.get(recentKey)]);
+      if(request!==quickRequest||quick.hidden)return;
+      items=entries;
+      if(Array.isArray(data?.[recentKey]))recent=data[recentKey];
+      quickLoading=false;renderQuick();
+    }catch{
+      if(request!==quickRequest||quick.hidden)return;
+      $('quickEmpty').textContent='未能读取收藏。请关闭后重试。';
+    }
+  }
+  function rememberTemplate(id){
+    if(!id)return;
+    const add=list=>[id,...list.filter(previous=>previous!==id)].slice(0,8);
+    recent=add(recent);
+    if(!storage)return;
+    const save=async()=>{
+      const data=await storage.local.get(recentKey);
+      const next=add(Array.isArray(data[recentKey])?data[recentKey]:[]);
+      await storage.local.set({[recentKey]:next});
+    };
+    const task=navigator.locks?navigator.locks.request(recentKey,save):save();
+    task.catch(()=>{}); // Retain the order in this window if local storage is unavailable.
+  }
   $('libraryButton').onclick=browse;
+  $('quickBrowse').onclick=browse;
+  $('quickTemplates').onclick=()=>openQuick();
+  quickSearch.oninput=renderQuick;
+  quickSearch.onkeydown=e=>{
+    if(e.isComposing||e.keyCode===229)return;
+    const first=quickList.querySelector('button');
+    if(!first)return;
+    if(e.key==='ArrowDown'){e.preventDefault();first.focus();}
+    if(e.key==='Enter'){e.preventDefault();first.click();}
+  };
+  input.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.isComposing||e.keyCode===229||composing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    if(!templateCommand(input.value))return;
+    e.preventDefault();
+    input.value='';edit();
+    openQuick();
+  });
   search.oninput=category.onchange=renderList;
-  for(const node of dialog.querySelectorAll('[data-library-back]'))node.onclick=browse;
+  for(const node of dialog.querySelectorAll('[data-library-back]')){
+    node.onclick=()=>{
+      if(!$('libraryConfirm').hidden&&cancelConfirmation)cancelConfirmation();
+      else if(quickMode)openQuick(false);
+      else browse();
+    };
+  }
   storage?.onChanged.addListener((changes,area)=>{
-    if(area==='local'&&changes[key]){
+    if(area!=='local'||!changes[key]&&!changes[recentKey])return;
+    if(changes[key]){
       items=changes[key].newValue||[];
       if(dialog.open&&!$('libraryBrowse').hidden)renderList();
     }
+    if(changes[recentKey])recent=changes[recentKey].newValue||[];
+    if(dialog.open&&!quick.hidden)renderQuick();
   });
 
   function hideSuggestions(){
@@ -161,11 +254,12 @@
       if(dialog.open){await browse();notify(storage?'已保存到本机。':'已保存到本次离线体验。');}
     }catch(err){notify(err.message,true);}
   };
-  function confirm(message,label,action){
+  function confirm(message,label,action,cancel=null){
     screen('libraryConfirm',label);
     $('libraryConfirmText').textContent=message;
     $('libraryConfirmAction').textContent=label;
     confirmation=action;
+    cancelConfirmation=cancel;
     dialog.querySelector('#libraryConfirm [data-library-back]').focus();
   }
   $('libraryConfirmAction').onclick=async()=>{
@@ -298,9 +392,12 @@
       field.placeholder='输入'+name;field.oninput=updateFill;
       label.append(field);fields.append(label);
     }
-    screen('libraryFill',item.title);
+    showFill();
+  }
+  function showFill(){
+    screen('libraryFill',filling.title);
     updateFill();
-    (fields.querySelector('textarea')||$('fillResult')).focus();
+    ($('fillFields').querySelector('textarea')||$('fillResult')).focus();
   }
   function updateFill(){
     const values=new Map(Array.from($('fillFields').querySelectorAll('textarea'),field=>[field.name,field.value.trim()]));
@@ -320,16 +417,19 @@
     try{await navigator.clipboard.writeText($('fillResult').value);notify('已复制到剪贴板。');}
     catch{$('fillResult').focus();$('fillResult').select();notify('已选中内容，请按 Ctrl / ⌘ + C 复制。');}
   };
-  $('fillUse').onclick=()=>{
-    const value=$('fillResult').value;
+  function useTemplate(value,item){
     if(total(value)>12000)return notify('输入框最多 12,000 字。可以复制完整结果。',true);
     if(sensitive(value))return notify('填好的内容疑似包含密钥，请先移除。',true);
     const apply=()=>{
-      closeLibrary();autoOff();input.value=value;edit();show('input');persist();input.focus();
+      closeLibrary();applyToInput(value);rememberTemplate(item.id);
     };
-    if(input.value.trim()&&input.value!==value)confirm('将用填好的模板替换当前输入框内容。','填入输入框',apply);
+    if(input.value.trim()&&input.value!==value){
+      const back=$('libraryFill').hidden?null:showFill;
+      confirm('将用模板替换当前输入框内容。填入后可撤销。','填入输入框',apply,back);
+    }
     else apply();
-  };
+  }
+  $('fillUse').onclick=()=>useTemplate($('fillResult').value,filling);
 
   $('libraryExport').onclick=async()=>{
     try{

@@ -1,0 +1,14 @@
+澄言 V1.0.5 · 许可适用范围
+
+作者与署名　该影
+版权 © 2026 该影
+
+由该影创作且有权授权的澄言原创代码适用本安装包附带的 MIT 许可证（LICENSE）。再分发这些代码或其主要部分时，请保留版权和许可声明。澄言的名称、图标和宣传素材按各自授权使用。
+
+提示词策略参考并改编自姚金刚的 yao-meta-prompt v2.0。源自原作的改编材料继续适用 CC BY 4.0，并保留原作者署名。
+原作 https://github.com/yaojingang/yao-meta-prompt
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+随附第三方组件和素材继续适用各自许可。请参阅 NOTICE.txt、LUCIDE-LICENSE.txt、TAILWIND-LICENSE.txt、vendor/pdfjs/LICENSE 及 vendor/jszip/LICENSE.markdown。
+
+GitHub 许可与致谢 https://github.com/Neo5093/chengyan#许可与致谢

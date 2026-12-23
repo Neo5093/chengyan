@@ -1,4 +1,19 @@
 .result-meta{gap:14px}
+.input-head-tools,.result-tools{gap:9px}
+.input-head-tools .flat,.result-tools .flat{margin-inline:0}
+#quickTemplates,#applyResult{color:var(--blue);background:var(--highlight)}
+#undoDraft{color:var(--blue)}
+#library:has(#libraryQuick:not([hidden])){width:min(430px,calc(100% - 24px))}
+#quickSearch{margin-top:0}
+#quickList{display:grid;gap:6px;max-height:min(46vh,330px);overflow:auto;margin-top:10px;padding:3px}
+#quickList:empty{padding:0}
+.quick-template{justify-content:space-between;text-align:left;min-width:0;white-space:normal;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.quick-template:hover{background:var(--hover)}
+.quick-template strong{font-size:14px;overflow-wrap:anywhere}
+.quick-template small{margin:2px 0 0}
+.quick-template > :last-child{color:var(--blue);flex-shrink:0;font-size:13px}
+#quickEmpty{padding:9px 2px;color:var(--dim)}
+#quickBrowse{color:var(--blue);margin:0}
 #favorite{color:var(--blue)}
 #clarifyOpen{display:flex;margin:12px 0 8px;min-height:36px;height:auto;padding-block:7px}
 #clarifyQuestions{display:grid;gap:12px;margin-top:10px}
@@ -32,6 +47,9 @@
 .variable-option span{overflow-wrap:anywhere;min-width:0}
 #fillFields{max-height:32vh;overflow:auto;padding:3px}
 @media(max-width:389px){.tools{gap:0}.tools button,.tools .settings{width:32px;min-width:32px}
+ .input-head-tools,.result-tools,.result-meta{gap:4px}
+ .result-tools #notes svg,.result-meta #favorite svg{display:none}
+ .result-tools .flat{padding-inline:6px}
  .library-card{gap:4px;padding:7px}.library-card .secondary{padding:0 7px}
  #clarificationForm .primary{padding-inline:10px}
 }

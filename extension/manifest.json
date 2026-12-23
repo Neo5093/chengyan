@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "澄言 · 提示词增强",
   "description": "轻量提示词工具。支持文字、语音和附件增强，本机收藏、分类搜索和模板复用。",
-  "version": "1.0.1",
+  "version": "1.0.5",
   "author": "该影",
   "action": {
     "default_popup": "index.html",

@@ -45,9 +45,18 @@
   <section class="pane original flex flex-col" aria-label="输入原文">
     <div class="panehead flex items-center justify-between">
       <h2><i data-i="pen"></i><label for="source">原文</label></h2>
-      <div class="relative">
-        <button id="examples" aria-expanded="false" aria-controls="list" class="flat"><i data-i="notebook"></i>试试示例<i data-i="down"></i></button>
-        <div id="list" class="menu" hidden></div>
+      <div class="relative input-head-tools flex items-center">
+        <button id="quickTemplates" class="flat" aria-haspopup="dialog" title="调用收藏模板。也可输入 /模板 后按 Enter"><i data-i="notebook"></i>模板</button>
+        <button id="undoDraft" class="flat" title="Ctrl / ⌘ + Z" hidden>撤销回填</button>
+        <div class="relative example-picker">
+          <button id="examples" aria-expanded="false" aria-controls="list" class="flat"><i data-i="notebook"></i>试试示例<i data-i="down"></i></button>
+          <div id="list" class="menu" hidden>
+            <label class="example-filter" for="exampleCategory">分类
+              <select id="exampleCategory" aria-label="示例分类"></select>
+            </label>
+            <div id="exampleItems"></div>
+          </div>
+        </div>
       </div>
     </div>
     <textarea class="grow" id="source" spellcheck="false" autocomplete="off" aria-label="原文" aria-describedby="count" placeholder="写下想法，或粘贴已有的提示词…"></textarea>
@@ -86,7 +95,10 @@
       <div id="notice" hidden><div role="alert"><b id="noticeTitle"></b><div id="noticeText"></div></div><button id="clarifyOpen" class="secondary" hidden>补充需求</button><button id="back" class="flat">返回修改</button></div>
     </div>
     <div class="info flex items-center justify-between">
-      <button id="notes" class="flat" hidden><i data-i="info"></i>查看改动<i data-i="right"></i></button>
+      <div class="flex items-center result-tools">
+        <button id="applyResult" class="flat" hidden>回填原文</button>
+        <button id="notes" class="flat" hidden><i data-i="info"></i>查看改动<i data-i="right"></i></button>
+      </div>
       <div class="flex items-center result-meta"><span id="length"></span><button id="favorite" class="flat" title="收藏当前提示词" aria-label="收藏当前提示词" hidden><i data-i="notebook"></i>收藏</button></div>
     </div>
     <div class="actions flex items-center justify-between">
@@ -102,7 +114,7 @@
 <footer class="flex items-center justify-between">
   <button class="flat" id="model"><i data-i="cpu"></i><span id="modelName"></span><i data-i="down"></i></button>
   <span class="flex items-center" id="privacy"><i data-i="shield"></i><span id="hint"></span></span>
-  <button id="versionHistory" class="flat" aria-haspopup="dialog" aria-label="查看版本更新记录" title="查看版本更新记录">v1.0.1</button>
+  <button id="versionHistory" class="flat" aria-haspopup="dialog" aria-label="查看版本更新记录" title="查看版本更新记录">v1.0.5</button>
 </footer>
 </div>
 <div id="toast" role="status" hidden></div>
@@ -203,6 +215,12 @@
       <button class="primary" id="libraryNew"><i data-i="edit"></i>新建</button>
       <input id="libraryFile" type="file" accept=".json,application/json" hidden>
     </div>
+  </section>
+  <section id="libraryQuick" hidden>
+    <input type="search" id="quickSearch" aria-label="搜索收藏模板" placeholder="搜索标题、分类或内容">
+    <div id="quickList" aria-label="可用模板"></div>
+    <p id="quickEmpty" role="status" hidden></p>
+    <button type="button" class="flat" id="quickBrowse" hidden>打开收藏夹</button>
   </section>
   <form id="libraryEditor" hidden>
     <div class="library-filters">

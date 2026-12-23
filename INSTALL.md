@@ -1,12 +1,12 @@
-# 澄言 v1.0.1 安装指引
+# 澄言 V1.0.5 安装指引
 
 **使用在线增强前，请备好自己的大模型 API Key。** 想先看看效果，打开插件后可以直接体验离线示例。
 
 ## 从 GitHub 下载
 
-1. 打开澄言的 GitHub 发布页。[v1.0.1 Release](https://github.com/Neo5093/chengyan/releases/tag/v1.0.1)
-2. 在 **Assets** 里下载「澄言-1.0.1.zip」，保存的文件名是 `chengyan-1.0.1.zip`。若下载的是 GitHub 自动生成的源码压缩包，则需要在解压后进入其中的 `extension` 文件夹。[GitHub Releases 文档](https://docs.github.com/en/repositories/releasing-projects-on-github)
-3. 将 ZIP 解压到之后方便找到的位置。打开解压目录，确认同一层里可以看到 `manifest.json`、`index.html` 和 `assets`。
+1. 在 V1.0.5 发布页的 **Assets** 中下载 `chengyan-1.0.5.zip`。[直接下载 ZIP](https://github.com/Neo5093/chengyan/releases/download/v1.0.5/chengyan-1.0.5.zip) · [V1.0.5 Release](https://github.com/Neo5093/chengyan/releases/tag/v1.0.5)
+2. 将 ZIP 解压到之后方便找到的位置。打开解压目录，确认同一层里可以看到 `manifest.json`、`index.html` 和 `assets`。
+3. 若下载的是 GitHub 自动生成的源码压缩包，解压后选择其中的 `extension` 文件夹。[GitHub Releases 文档](https://docs.github.com/en/repositories/releasing-projects-on-github)
 
 ## 加载扩展
 
@@ -22,13 +22,16 @@
 
 ## 先成功跑一次
 
-1. 用离线示例熟悉界面。在「试试示例」选一项，点击「增强提示词」，再查看、复制或收藏结果。离线示例无需 API Key。
+1. 在「试试示例」中选一个职业分类和场景。只填入示例并直接点击「增强提示词」，可以查看、复制或收藏预置的离线结果，无需 API Key。
 2. 使用在线增强时，从你选用的模型服务商获取自己的 API Key。在澄言的「模型设置」中填入接口地址、模型名称和该 Key，设置本机解锁口令，再点「加密保存」。使用 DeepSeek 官方接口时可填写 `https://api.deepseek.com/v1/chat/completions` 和模型 `deepseek-flash`，可用模型和费用以服务商为准。[DeepSeek API 文档](https://api-docs.deepseek.com/)
 3. 回到输入区写下真实需求。需要时加入附件，检查确认框中要发送的内容。图片和文档原件需要 DeepSeek 官方 `deepseek-flash` 配置。文字摘录可以用现有的兼容文字模型增强。[DeepSeek 图片输入](https://api-docs.deepseek.com/guides/vision/) · [文档解析](https://api-docs.deepseek.com/guides/document_parsing/)
 
 ## 已经安装的用户怎样更新
 
-先用收藏夹的「导出收藏」保存一份 JSON。把新版文件解压并覆盖到**原来加载的文件夹**中，在浏览器扩展管理页对澄言点击重载。保持原扩展、原浏览器配置和原安装目录，原有扩展数据可继续使用。重载后用原本机口令解锁模型。Chrome 和 Edge 的官方文档也提供本地扩展重载步骤。[Chrome 重载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#reload) · [Edge 更新说明](https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading#locally-updating-an-extension-reload)
+1. 在收藏夹点击「导出收藏」，保存一份 JSON 备份。
+2. 把新版 ZIP 内的文件覆盖到**原来加载的文件夹**，保持原安装目录和浏览器配置。保留扩展管理页里已有的澄言。
+3. 在原澄言扩展卡片上点击「重载」，打开插件确认底部显示 **1.0.5**。点击版本号可查看更新记录。
+4. 打开收藏夹确认原有收藏仍在，在线增强前用原本机口令解锁模型。[Chrome 重载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#reload) · [Edge 更新说明](https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading#locally-updating-an-extension-reload)
 
 ## 遇到问题时
 

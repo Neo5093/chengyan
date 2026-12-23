@@ -2,11 +2,13 @@
 
 把零散需求整理成可直接交给 AI 的提示词，把常用写法收藏成下次能填空复用的模板。
 
-**当前公开版本** v1.0.1　·　**作者** 该影
+**当前公开版本** V1.0.5　·　**作者** 该影
 
 **使用在线增强，需要在「模型设置」中填入自己的大模型 API Key。** 离线示例可以直接试用。
 
-![澄言 v1.0.1 弹窗的离线增强结果](media/chengyan-popup.png)
+[下载 V1.0.5 安装包](https://github.com/Neo5093/chengyan/releases/download/v1.0.5/chengyan-1.0.5.zip) · [安装与升级](INSTALL.md) · [版本更新](CHANGELOG.md)
+
+![澄言弹窗的离线增强示意，截图来自 V1.0.1](media/chengyan-popup.png)
 
 ## 澄言能帮你做什么
 
@@ -18,17 +20,19 @@
 
 例如，输入「把这份会议记录整理一下，发给没参会的同事」，可以补清交付格式，把决策、风险和行动项写进同一条提示词，再将 `{{会议记录}}` 留作下次替换的变量。
 
-生成后可以复制、重新生成、对比原文，也可以在当前结果上继续修改。把增强稿粘贴到你平时使用的 AI，就能继续原来的工作流程。
+「试试示例」内置通用办公、HR、行政、销售与客服、项目管理五类场景。写完一条好用的提示词，可以收藏成模板，下次从输入框旁搜索，填完变量即可使用。增强结果可以复制，也可以回填到原文继续编辑，回填后可撤销。
+
+V1.0.5 会把已经填好的人名、日期、地点和任务等字段按原值放入提示词，同时尽量保留模型整理后的任务说明和输出结构。
 
 ## 下载和安装
 
-在 v1.0.1 的 Release 附件中下载「澄言-1.0.1.zip」。下载保存的文件名是 `chengyan-1.0.1.zip`。解压后从浏览器的扩展管理页加载直接包含 `manifest.json` 的文件夹。[下载 v1.0.1](https://github.com/Neo5093/chengyan/releases/tag/v1.0.1)
+从 V1.0.5 Release 的 Assets 下载 `chengyan-1.0.5.zip`。解压后，在浏览器的扩展管理页选择直接包含 `manifest.json` 的文件夹。[V1.0.5 Release](https://github.com/Neo5093/chengyan/releases/tag/v1.0.5)
 
 - **Chrome** 在地址栏打开 `chrome://extensions/`。
 - **Edge** 在地址栏打开 `edge://extensions/`。
 - **360 安全浏览器** 在地址栏打开 `se://extensions/`，也可从浏览器的扩展菜单进入管理页。
 
-打开开发者模式，点击「加载已解压的扩展程序」，然后在工具栏打开澄言。安装、更新和首次使用的图文步骤见 [安装指引](INSTALL.md)。[Chrome 官方安装文档](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge 官方安装文档](https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading)
+首次安装时，打开开发者模式，点击「加载已解压的扩展程序」，然后在工具栏打开澄言。已安装的用户可先导出收藏备份，再将新版文件覆盖到原安装目录，在原扩展卡片上点击「重载」。沿用原扩展和浏览器配置即可继续使用原有收藏与模型配置。[安装指引](INSTALL.md) · [Chrome 官方安装文档](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge 官方安装文档](https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading)
 
 ## 第一次试用
 
@@ -50,7 +54,7 @@
 
 ## 许可与致谢
 
-版权 © 2026 该影。由该影创作且有权授权的澄言原创代码采用 MIT 许可证。再分发这些代码或其主要部分时，请保留版权和许可声明。澄言名称、图标和宣传素材的使用按各自授权处理。[MIT 许可证](LICENSE)
+版权 © 2026 该影。由该影创作且有权授权的澄言原创代码采用 MIT 许可证。再分发这些代码或其主要部分时，请保留版权和许可声明。澄言名称、图标和宣传素材的使用按各自授权处理。[MIT 许可证](LICENSE) · [许可适用范围](LICENSE-SCOPE.txt)
 
 - **提示词改编**　提示词策略参考并改编自姚金刚的 `yao-meta-prompt v2.0`。澄言将生成与改写思路转换为浏览器扩展中的结构化模型协议，并加入澄清、变量校验和本地示例。源自该作品的改编材料沿用 CC BY 4.0，并保留原作者署名。[原作](https://github.com/yaojingang/yao-meta-prompt) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **第三方组件**　随附的组件、库和素材继续适用各自的许可及版权声明。[第三方通知](extension/NOTICE.txt) · [PDF.js](extension/vendor/pdfjs/LICENSE) · [JSZip](extension/vendor/jszip/LICENSE.markdown) · [Lucide](extension/LUCIDE-LICENSE.txt) · [Tailwind CSS](extension/TAILWIND-LICENSE.txt)

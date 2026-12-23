@@ -55,7 +55,10 @@ h2 svg{width:20px;height:20px;color:var(--blue)}
 #examples svg:first-child{display:none}
 #examples svg:last-child{transition:transform .18s}
 #examples[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
-.menu{background:var(--surface);border:1px solid var(--line);padding:6px;border-radius:20px;box-shadow:0 10px 32px #143a6933;position:absolute;z-index:4;right:-8px;top:38px;min-width:176px;animation:appear .2s var(--curve)}
+.menu{background:var(--surface);border:1px solid var(--line);padding:6px;border-radius:20px;box-shadow:0 10px 32px #143a6933;position:absolute;z-index:4;right:-8px;top:38px;min-width:195px;max-height:min(245px,45vh);overflow-y:auto;overscroll-behavior:contain;animation:appear .2s var(--curve)}
+.example-filter{display:flex;align-items:center;gap:8px;padding:5px 6px 7px;color:var(--dim);font-size:12px}
+.example-filter select{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--base);border:1px solid var(--line);border-radius:9px;padding:5px 7px}
+.example-filter select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .menu button{display:flex;width:100%;justify-content:flex-start;padding:11px 12px;font-size:14px;gap:10px;border-radius:14px}
 .menu svg{color:var(--blue);width:17px}
 #source,#out{line-height:1.85;font-size:16px;resize:none;outline:none;overflow-wrap:anywhere;width:100%;border:none;padding:0 5px 0 0;background:none;min-height:0;white-space:pre-wrap;overflow:auto;scrollbar-width:thin}
