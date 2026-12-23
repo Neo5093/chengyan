@@ -42,10 +42,15 @@
 - 接入远程服务后，参与增强的文字和确认发送的附件会交给对应服务商。浏览器语音识别可能使用在线服务。澄言没有自建中转服务。详见 [隐私与数据说明](PRIVACY.md)。
 - Windows 上的 360 安全浏览器已验证本地安装和原位升级。Chrome 和 Edge 使用 Chromium 的本地加载方式。语音识别、模型能力和扩展政策取决于各自环境。
 
-## 开发与致谢
+## 开发
 
 `extension/` 是可以直接加载的 Manifest V3 扩展目录。使用原生 HTML、CSS 和 JavaScript，依赖已随目录提供。修改后在扩展管理页点击重载即可检查效果。
 
-提示词策略参考并改编自姚金刚的 `yao-meta-prompt v2.0`，将生成与改写思路转换为浏览器扩展中的结构化模型协议，并加入澄清、变量校验和本地示例。改编材料沿用原作的 CC BY 4.0 署名要求。扩展随附 PDF.js、JSZip、Lucide 和 Tailwind CSS，许可及归属见附带通知与各自的许可文件。[原作](https://github.com/yaojingang/yao-meta-prompt) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [第三方通知](extension/NOTICE.txt)
-
 遇到问题时，在仓库 Issues 中提供浏览器版本、澄言版本、复现步骤和已脱敏的提示或报错。版本变化见 [发布记录](CHANGELOG.md)。
+
+## 许可与致谢
+
+版权 © 2026 该影。由该影创作且有权授权的澄言原创代码采用 MIT 许可证。再分发这些代码或其主要部分时，请保留版权和许可声明。澄言名称、图标和宣传素材的使用按各自授权处理。[MIT 许可证](LICENSE)
+
+- **提示词改编**　提示词策略参考并改编自姚金刚的 `yao-meta-prompt v2.0`。澄言将生成与改写思路转换为浏览器扩展中的结构化模型协议，并加入澄清、变量校验和本地示例。源自该作品的改编材料沿用 CC BY 4.0，并保留原作者署名。[原作](https://github.com/yaojingang/yao-meta-prompt) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **第三方组件**　随附的组件、库和素材继续适用各自的许可及版权声明。[第三方通知](extension/NOTICE.txt) · [PDF.js](extension/vendor/pdfjs/LICENSE) · [JSZip](extension/vendor/jszip/LICENSE.markdown) · [Lucide](extension/LUCIDE-LICENSE.txt) · [Tailwind CSS](extension/TAILWIND-LICENSE.txt)
