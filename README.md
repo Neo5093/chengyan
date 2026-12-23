@@ -8,7 +8,16 @@
 
 [下载 V1.0.5 安装包](https://github.com/Neo5093/chengyan/releases/download/v1.0.5/chengyan-1.0.5.zip) · [安装与升级](INSTALL.md) · [版本更新](CHANGELOG.md)
 
-![澄言弹窗的离线增强示意，截图来自 V1.0.1](media/chengyan-popup.png)
+## 20 秒看懂澄言 · HR 面试篇
+
+同一个岗位，面试官各问各的？看看如何用澄言把面试问题、追问和评价依据写进提示词，再收藏成可复用的模板。
+
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/Neo5093/chengyan@80b5484/media/chengyan-hr-interview.mp4">
+    <img src="media/chengyan-hr-cover.png" width="300" alt="播放澄言 HR 面试篇，时长 20 秒"><br>
+    ▶ 点击播放 HR 面试篇（20 秒）
+  </a>
+</p>
 
 ## 澄言能帮你做什么
 
@@ -35,6 +44,8 @@ V1.0.5 会把已经填好的人名、日期、地点和任务等字段按原值�
 首次安装时，打开开发者模式，点击「加载已解压的扩展程序」，然后在工具栏打开澄言。已安装的用户可先导出收藏备份，再将新版文件覆盖到原安装目录，在原扩展卡片上点击「重载」。沿用原扩展和浏览器配置即可继续使用原有收藏与模型配置。[安装指引](INSTALL.md) · [Chrome 官方安装文档](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge 官方安装文档](https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading)
 
 ## 第一次试用
+
+![澄言弹窗的离线增强示意，截图来自 V1.0.1](media/chengyan-popup.png)
 
 1. 打开澄言，在「试试示例」中选一项并点击「增强提示词」。离线示例可以直接运行。
 2. 使用在线模型时，打开「模型设置」，填写服务商的 Chat Completions 兼容接口、模型名称和**你自己的 API Key**。设置本机解锁口令，再点击「加密保存」。
